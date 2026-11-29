@@ -39,7 +39,22 @@ ci:
               workflow: .github/workflows/deploy-app.yaml
               triggers: []
     state:
-        prod: {}
+        prod:
+            sha: aa5e6fe3b8d11def5bc9ccb58d3130a2b5354385
+            version: v0.1.0
+            committed_at: "2026-11-29T07:11:31Z"
+            committed_by: joshua-temple
+            deploys:
+                app:
+                    sha: aa5e6fe3b8d11def5bc9ccb58d3130a2b5354385
+                    version: v0.1.0
+                    deployed_at: "2026-11-29T07:11:31Z"
+                    deployed_by: joshua-temple
+        release:
+            sha: aa5e6fe3b8d11def5bc9ccb58d3130a2b5354385
+            version: v0.1.0
+            committed_at: "2026-11-29T07:11:31Z"
+            committed_by: joshua-temple
         staging:
             sha: aa5e6fe3b8d11def5bc9ccb58d3130a2b5354385
             version: v0.1.0-rc.0
@@ -68,3 +83,8 @@ ci:
                     sha: aa5e6fe3b8d11def5bc9ccb58d3130a2b5354385
                     deployed_at: "2026-11-29T07:08:31Z"
                     deployed_by: joshua-temple
+    latest_release:
+        version: v0.1.0
+        sha: aa5e6fe3b8d11def5bc9ccb58d3130a2b5354385
+        released_on: "2026-11-29T07:11:31Z"
+        released_by: joshua-temple
