@@ -1,58 +1,70 @@
 ci:
-  config:
-    schema_version: 1
-    trunk_branch: main
-    triggers:
-      - src/**
-    environments:
-      - test
-      - staging
-      - prod
-    cli_version: v1.1.4-rc.2
-    cli_version_sha: d0d4b8e598dd5f8bf32d68e648217d9b52aae9eb
-    state_token: ${{ secrets.CASCADE_STATE_TOKEN }}
-    manifest_file: .github/manifest.yaml
-    manifest_key: ci
-    validate:
-      workflow: .github/workflows/validate.yaml
-      triggers:
-        - src/**
-      on_failure: abort
-      retries: 1
-    builds:
-      - name: base
-        workflow: .github/workflows/build-base.yaml
-        triggers: []
-        retries: 2
-        secrets: inherit
-        permissions:
-          contents: read
-          id-token: write
-      - name: app
-        workflow: .github/workflows/build-app.yaml
-        triggers: []
-        depends_on:
-          - base
-        auto_commits: true
-    deploys:
-      - name: app
-        workflow: .github/workflows/deploy-app.yaml
-        triggers: []
-  state:
-    test:
-      sha: a608d49e6867e9c7c24509bca935ec0a0308a681
-      version: v0.1.0-rc.0
-      committed_at: "2026-12-03T08:22:49Z"
-      committed_by: joshua-temple
-      deploys:
-        app:
-          sha: a608d49e6867e9c7c24509bca935ec0a0308a681
-          deployed_at: "2026-12-03T08:22:49Z"
-          deployed_by: joshua-temple
-      builds:
-        base:
-          sha: a608d49e6867e9c7c24509bca935ec0a0308a681
-          artifact_id: base-a608d49e6867e9c7c24509bca935ec0a0308a681
-        app:
-          sha: a608d49e6867e9c7c24509bca935ec0a0308a681
-          artifact_id: app-a608d49e6867e9c7c24509bca935ec0a0308a681
+    config:
+        schema_version: 1
+        trunk_branch: main
+        triggers:
+            - src/**
+        environments:
+            - test
+            - staging
+            - prod
+        cli_version: v1.1.4-rc.2
+        cli_version_sha: d0d4b8e598dd5f8bf32d68e648217d9b52aae9eb
+        state_token: ${{ secrets.CASCADE_STATE_TOKEN }}
+        manifest_file: .github/manifest.yaml
+        manifest_key: ci
+        validate:
+            workflow: .github/workflows/validate.yaml
+            triggers:
+                - src/**
+            on_failure: abort
+            retries: 1
+        builds:
+            - name: base
+              workflow: .github/workflows/build-base.yaml
+              triggers: []
+              retries: 2
+              secrets: inherit
+              permissions:
+                contents: read
+                id-token: write
+            - name: app
+              workflow: .github/workflows/build-app.yaml
+              triggers: []
+              depends_on:
+                - base
+              auto_commits: true
+        deploys:
+            - name: app
+              workflow: .github/workflows/deploy-app.yaml
+              triggers: []
+    state:
+        prod: {}
+        staging:
+            sha: a608d49e6867e9c7c24509bca935ec0a0308a681
+            version: v0.1.0-rc.0
+            committed_at: "2026-12-03T08:23:39Z"
+            committed_by: joshua-temple
+            deploys:
+                app:
+                    sha: a608d49e6867e9c7c24509bca935ec0a0308a681
+                    version: v0.1.0-rc.0
+                    deployed_at: "2026-12-03T08:23:39Z"
+                    deployed_by: joshua-temple
+        test:
+            sha: a608d49e6867e9c7c24509bca935ec0a0308a681
+            version: v0.1.0-rc.0
+            committed_at: "2026-12-03T08:22:49Z"
+            committed_by: joshua-temple
+            builds:
+                app:
+                    sha: a608d49e6867e9c7c24509bca935ec0a0308a681
+                    artifact_id: app-a608d49e6867e9c7c24509bca935ec0a0308a681
+                base:
+                    sha: a608d49e6867e9c7c24509bca935ec0a0308a681
+                    artifact_id: base-a608d49e6867e9c7c24509bca935ec0a0308a681
+            deploys:
+                app:
+                    sha: a608d49e6867e9c7c24509bca935ec0a0308a681
+                    deployed_at: "2026-12-03T08:22:49Z"
+                    deployed_by: joshua-temple
