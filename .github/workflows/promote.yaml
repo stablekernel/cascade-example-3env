@@ -108,10 +108,10 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.1
+        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.2
         with:
           token: ${{ secrets.CASCADE_STATE_TOKEN }}
-          version: v1.1.4-rc.1
+          version: v1.1.4-rc.2
       - name: Run Preflight
         id: preflight
         env:
@@ -144,10 +144,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.1
+        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.2
         with:
           token: ${{ secrets.CASCADE_STATE_TOKEN }}
-          version: v1.1.4-rc.1
+          version: v1.1.4-rc.2
       - name: Validate Promotion
         env:
           MODE: ${{ github.event.inputs.mode }}
@@ -166,6 +166,7 @@ jobs:
     with:
       environment: ${{ needs.preflight.outputs.target_env }}
       sha: ${{ needs.preflight.outputs.source_sha }}
+      dry_run: ${{ github.event.inputs.dry_run == 'true' }}
 
   deploy-app-prod:
     name: Deploy app (prod)
@@ -175,6 +176,7 @@ jobs:
     with:
       environment: prod
       sha: ${{ needs.preflight.outputs.prod_sha }}
+      dry_run: ${{ github.event.inputs.dry_run == 'true' }}
 
   # Rollback jobs - revert successful deploys if any deploy fails
   rollback-app:
@@ -204,10 +206,10 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.1
+        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.2
         with:
           token: ${{ secrets.CASCADE_STATE_TOKEN }}
-          version: v1.1.4-rc.1
+          version: v1.1.4-rc.2
       - name: Generate Changelog
         id: changelog
         env:
@@ -240,15 +242,19 @@ jobs:
             RELEASE_SHA=$(echo "$RELEASE_DATA" | jq -r '.sha // ""')
             RC_VERSION=$(echo "$RELEASE_DATA" | jq -r '.rc_version // ""')
             SEM_VERSION=$(echo "$RELEASE_DATA" | jq -r '.sem_version // ""')
-            echo "sha=$RELEASE_SHA" >> "$GITHUB_OUTPUT"
-            echo "rc_version=$RC_VERSION" >> "$GITHUB_OUTPUT"
-            echo "sem_version=$SEM_VERSION" >> "$GITHUB_OUTPUT"
+            {
+              echo "sha=$RELEASE_SHA"
+              echo "rc_version=$RC_VERSION"
+              echo "sem_version=$SEM_VERSION"
+            } >> "$GITHUB_OUTPUT"
             echo "::notice::Release data - SHA: ${RELEASE_SHA:0:7}, RC: $RC_VERSION, Semver: $SEM_VERSION"
           else
             echo "::notice::No release data (not a prerelease/publish promotion)"
-            echo "sha=" >> "$GITHUB_OUTPUT"
-            echo "rc_version=" >> "$GITHUB_OUTPUT"
-            echo "sem_version=" >> "$GITHUB_OUTPUT"
+            {
+              echo "sha="
+              echo "rc_version="
+              echo "sem_version="
+            } >> "$GITHUB_OUTPUT"
           fi
       - name: Update Release
         if: ${{ github.event.inputs.dry_run != 'true' && needs.preflight.outputs.is_prerelease_env != 'true' && needs.preflight.outputs.is_final_env != 'true' }}

@@ -52,10 +52,10 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.1
+        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.2
         with:
           token: ${{ secrets.CASCADE_STATE_TOKEN }}
-          version: v1.1.4-rc.1
+          version: v1.1.4-rc.2
       - name: Run Setup
         id: setup
         env:
@@ -167,30 +167,36 @@ jobs:
           fetch-depth: 0
       - name: Generate Summary
         run: |
-          echo "## Orchestration Complete" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "### Callback Results" >> "$GITHUB_STEP_SUMMARY"
-          echo "| Callback | Result | On Failure |" >> "$GITHUB_STEP_SUMMARY"
-          echo "|----------|--------|------------|" >> "$GITHUB_STEP_SUMMARY"
-          echo "| Validate (validate) | ${{ (needs.validate.result == 'success' || needs.validate-retry-1.result == 'success') && 'success' || 'failure' }} | abort |" >> "$GITHUB_STEP_SUMMARY"
-          echo "| Build (base) | ${{ (needs.build-base.result == 'success' || needs.build-base-retry-1.result == 'success' || needs.build-base-retry-2.result == 'success') && 'success' || 'failure' }} | abort |" >> "$GITHUB_STEP_SUMMARY"
-          echo "| Build (app) | ${{ needs.build-app.result }} | abort |" >> "$GITHUB_STEP_SUMMARY"
-          echo "| Deploy (app) | ${{ needs.deploy-app.result }} | abort |" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "### Outputs" >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo "## Orchestration Complete"
+            echo ""
+            echo "### Callback Results"
+            echo "| Callback | Result | On Failure |"
+            echo "|----------|--------|------------|"
+            echo "| Validate (validate) | ${{ (needs.validate.result == 'success' || needs.validate-retry-1.result == 'success') && 'success' || 'failure' }} | abort |"
+            echo "| Build (base) | ${{ (needs.build-base.result == 'success' || needs.build-base-retry-1.result == 'success' || needs.build-base-retry-2.result == 'success') && 'success' || 'failure' }} | abort |"
+            echo "| Build (app) | ${{ needs.build-app.result }} | abort |"
+            echo "| Deploy (app) | ${{ needs.deploy-app.result }} | abort |"
+            echo ""
+            echo "### Outputs"
+          } >> "$GITHUB_STEP_SUMMARY"
           HAS_OUTPUTS=false
           if [[ -n "${{ needs.build-app.outputs.artifact_id }}" ]]; then
             if [[ "$HAS_OUTPUTS" == "false" ]]; then
-              echo "| Output | Value |" >> "$GITHUB_STEP_SUMMARY"
-              echo "|--------|-------|" >> "$GITHUB_STEP_SUMMARY"
+              {
+                echo "| Output | Value |"
+                echo "|--------|-------|"
+              } >> "$GITHUB_STEP_SUMMARY"
               HAS_OUTPUTS=true
             fi
             echo "| build_app_artifact_id | ${{ needs.build-app.outputs.artifact_id }} |" >> "$GITHUB_STEP_SUMMARY"
           fi
           if [[ -n "${{ needs.build-base.outputs.artifact_id }}" ]]; then
             if [[ "$HAS_OUTPUTS" == "false" ]]; then
-              echo "| Output | Value |" >> "$GITHUB_STEP_SUMMARY"
-              echo "|--------|-------|" >> "$GITHUB_STEP_SUMMARY"
+              {
+                echo "| Output | Value |"
+                echo "|--------|-------|"
+              } >> "$GITHUB_STEP_SUMMARY"
               HAS_OUTPUTS=true
             fi
             echo "| build_base_artifact_id | ${{ needs.build-base.outputs.artifact_id }} |" >> "$GITHUB_STEP_SUMMARY"
@@ -199,10 +205,10 @@ jobs:
             echo "_No outputs produced_" >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.1
+        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.2
         with:
           token: ${{ secrets.CASCADE_STATE_TOKEN }}
-          version: v1.1.4-rc.1
+          version: v1.1.4-rc.2
       - name: Generate Changelog
         id: changelog
         env:
