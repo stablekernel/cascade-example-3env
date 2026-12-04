@@ -1,40 +1,58 @@
 ci:
-    config:
-        schema_version: 1
-        trunk_branch: main
-        triggers:
-            - src/**
-        environments:
-            - test
-            - staging
-            - prod
-        cli_version: v1.1.4-rc.3
-        cli_version_sha: acebf12763705c5974664756ee8d952ce84afb10
-        state_token: ${{ secrets.CASCADE_STATE_TOKEN }}
-        manifest_file: .github/manifest.yaml
-        manifest_key: ci
-        validate:
-            workflow: .github/workflows/validate.yaml
-            triggers:
-                - src/**
-            on_failure: abort
-            retries: 1
-        builds:
-            - name: base
-              workflow: .github/workflows/build-base.yaml
-              triggers: []
-              retries: 2
-              secrets: inherit
-              permissions:
-                contents: read
-                id-token: write
-            - name: app
-              workflow: .github/workflows/build-app.yaml
-              triggers: []
-              depends_on:
-                - base
-              auto_commits: true
-        deploys:
-            - name: app
-              workflow: .github/workflows/deploy-app.yaml
-              triggers: []
+  config:
+    schema_version: 1
+    trunk_branch: main
+    triggers:
+      - src/**
+    environments:
+      - test
+      - staging
+      - prod
+    cli_version: v1.1.4-rc.3
+    cli_version_sha: acebf12763705c5974664756ee8d952ce84afb10
+    state_token: ${{ secrets.CASCADE_STATE_TOKEN }}
+    manifest_file: .github/manifest.yaml
+    manifest_key: ci
+    validate:
+      workflow: .github/workflows/validate.yaml
+      triggers:
+        - src/**
+      on_failure: abort
+      retries: 1
+    builds:
+      - name: base
+        workflow: .github/workflows/build-base.yaml
+        triggers: []
+        retries: 2
+        secrets: inherit
+        permissions:
+          contents: read
+          id-token: write
+      - name: app
+        workflow: .github/workflows/build-app.yaml
+        triggers: []
+        depends_on:
+          - base
+        auto_commits: true
+    deploys:
+      - name: app
+        workflow: .github/workflows/deploy-app.yaml
+        triggers: []
+  state:
+    test:
+      sha: 28326df4ada958af1350fa000ec198753ea30a35
+      version: v0.1.0-rc.0
+      committed_at: "2026-12-04T08:10:52Z"
+      committed_by: joshua-temple
+      deploys:
+        app:
+          sha: 28326df4ada958af1350fa000ec198753ea30a35
+          deployed_at: "2026-12-04T08:10:52Z"
+          deployed_by: joshua-temple
+      builds:
+        base:
+          sha: 28326df4ada958af1350fa000ec198753ea30a35
+          artifact_id: base-28326df4ada958af1350fa000ec198753ea30a35
+        app:
+          sha: 28326df4ada958af1350fa000ec198753ea30a35
+          artifact_id: app-28326df4ada958af1350fa000ec198753ea30a35
