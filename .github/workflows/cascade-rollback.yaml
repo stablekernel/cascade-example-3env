@@ -59,10 +59,10 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.6
+        uses: stablekernel/cascade/.github/actions/setup-cli@v1.2.0-rc.0
         with:
           token: ${{ secrets.CASCADE_STATE_TOKEN }}
-          version: v1.1.4-rc.6
+          version: v1.2.0-rc.0
       - name: Resolve Target
         id: preflight
         env:
@@ -90,6 +90,7 @@ jobs:
     with:
       environment: ${{ needs.preflight.outputs.target_env }}
       sha: ${{ needs.preflight.outputs.target_sha }}
+      dry_run: ${{ github.event.inputs.dry_run == 'true' }}
 
   finalize:
     name: Finalize
@@ -103,10 +104,10 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.6
+        uses: stablekernel/cascade/.github/actions/setup-cli@v1.2.0-rc.0
         with:
           token: ${{ secrets.CASCADE_STATE_TOKEN }}
-          version: v1.1.4-rc.6
+          version: v1.2.0-rc.0
       - name: Finalize Rollback
         env:
           GH_TOKEN: ${{ secrets.CASCADE_STATE_TOKEN }}

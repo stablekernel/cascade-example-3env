@@ -52,10 +52,10 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.6
+        uses: stablekernel/cascade/.github/actions/setup-cli@v1.2.0-rc.0
         with:
           token: ${{ secrets.CASCADE_STATE_TOKEN }}
-          version: v1.1.4-rc.6
+          version: v1.2.0-rc.0
       - name: Run Setup
         id: setup
         env:
@@ -73,6 +73,7 @@ jobs:
     with:
       environment: ${{ github.event.inputs.environment || 'test' }}
       sha: ${{ needs.setup.outputs.head_sha }}
+      dry_run: ${{ github.event.inputs.dry_run == 'true' }}
 
   validate-retry-1:
     name: Validate (validate) - Retry 1
@@ -82,6 +83,7 @@ jobs:
     with:
       environment: ${{ github.event.inputs.environment || 'test' }}
       sha: ${{ needs.setup.outputs.head_sha }}
+      dry_run: ${{ github.event.inputs.dry_run == 'true' }}
 
   build-base:
     name: Build (base)
@@ -149,6 +151,7 @@ jobs:
     with:
       environment: ${{ github.event.inputs.environment || 'test' }}
       sha: ${{ needs.setup.outputs.head_sha }}
+      dry_run: ${{ github.event.inputs.dry_run == 'true' }}
 
   finalize:
     name: Finalize
@@ -205,10 +208,10 @@ jobs:
             echo "_No outputs produced_" >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.6
+        uses: stablekernel/cascade/.github/actions/setup-cli@v1.2.0-rc.0
         with:
           token: ${{ secrets.CASCADE_STATE_TOKEN }}
-          version: v1.1.4-rc.6
+          version: v1.2.0-rc.0
       - name: Generate Changelog
         id: changelog
         env:
