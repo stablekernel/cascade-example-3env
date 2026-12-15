@@ -67,21 +67,21 @@ ci:
           deployed_at: "2026-12-15T07:13:16Z"
           deployed_by: joshua-temple
     test:
-      sha: 1a965f813566d84fad8ef484734b15b38a5f6ef2
-      version: v0.2.0-rc.0
-      committed_at: "2026-12-15T07:15:56Z"
+      sha: 9e30164a40a3530e44354b9bf3ebf4d10ce3179e
+      version: v0.2.0-rc.1
+      committed_at: "2026-12-15T07:18:14Z"
       committed_by: joshua-temple
       builds:
         app:
-          sha: f54019e5a0a87940d18b0193615b78a5ae153ab0
-          artifact_id: app-f54019e5a0a87940d18b0193615b78a5ae153ab0
+          sha: 9e30164a40a3530e44354b9bf3ebf4d10ce3179e
+          artifact_id: app-9e30164a40a3530e44354b9bf3ebf4d10ce3179e
         base:
-          sha: f54019e5a0a87940d18b0193615b78a5ae153ab0
-          artifact_id: base-f54019e5a0a87940d18b0193615b78a5ae153ab0
+          sha: 9e30164a40a3530e44354b9bf3ebf4d10ce3179e
+          artifact_id: base-9e30164a40a3530e44354b9bf3ebf4d10ce3179e
       deploys:
         app:
-          sha: f54019e5a0a87940d18b0193615b78a5ae153ab0
-          deployed_at: "2026-12-15T07:11:28Z"
+          sha: 9e30164a40a3530e44354b9bf3ebf4d10ce3179e
+          deployed_at: "2026-12-15T07:18:14Z"
           deployed_by: joshua-temple
   latest_release:
     version: v0.1.0
