@@ -52,10 +52,10 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@v1.3.0-rc.0
+        uses: stablekernel/cascade/.github/actions/setup-cli@v1.3.0-dryrun.247
         with:
           token: ${{ secrets.CASCADE_STATE_TOKEN }}
-          version: v1.3.0-rc.0
+          version: v1.3.0-dryrun.247
       - name: Run Setup
         id: setup
         env:
@@ -208,10 +208,10 @@ jobs:
             echo "_No outputs produced_" >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@v1.3.0-rc.0
+        uses: stablekernel/cascade/.github/actions/setup-cli@v1.3.0-dryrun.247
         with:
           token: ${{ secrets.CASCADE_STATE_TOKEN }}
-          version: v1.3.0-rc.0
+          version: v1.3.0-dryrun.247
       - name: Generate Changelog
         id: changelog
         env:
@@ -231,7 +231,7 @@ jobs:
           action: update
           tag: ${{ needs.setup.outputs.version }}
           create_tag: 'true'
-          environment: ${{ github.event.inputs.environment || 'test' }}
+          environment: ${{ (needs.deploy-app.result == 'success' && !contains(fromJSON('["failure", "cancelled"]'), needs.deploy-app.result)) && (github.event.inputs.environment || 'test') || 'prerelease' }}
           sha: ${{ needs.setup.outputs.head_sha }}
           dry_run: ${{ github.event.inputs.dry_run == 'true' }}
           changelog_file: ${{ runner.temp }}/cascade-changelog.md

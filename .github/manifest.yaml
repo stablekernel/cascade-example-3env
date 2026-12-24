@@ -8,8 +8,8 @@ ci:
             - test
             - staging
             - prod
-        cli_version: v1.3.0-rc.0
-        cli_version_sha: cca093a2a469f0e7c27f29e5ece65337784a11fd
+        cli_version: v1.3.0-dryrun.247
+        cli_version_sha: c13e99d696b119d6416be6a856a4c3a23d5b5fda
         state_token: ${{ secrets.CASCADE_STATE_TOKEN }}
         manifest_file: .github/manifest.yaml
         manifest_key: ci
@@ -57,7 +57,7 @@ ci:
             committed_by: joshua-temple
         staging:
             sha: 9dd3b7cc4f5d93a74cba1183a27b57367032c03a
-            version: v0.1.0-rc.0.hotfix.1
+            version: v1.3.0-dryrun.247.hotfix.1
             committed_at: "2026-12-24T08:37:25Z"
             committed_by: joshua-temple
             builds:
@@ -76,7 +76,7 @@ ci:
             deploys:
                 app:
                     sha: abf26d30c5059cfab9a7ad3aaa4aa18002844301
-                    version: v0.1.0-rc.0
+                    version: v1.3.0-dryrun.247
                     deployed_at: "2026-12-24T08:26:25Z"
                     deployed_by: joshua-temple
             ref: env/staging
@@ -85,12 +85,12 @@ ci:
                 - 77a70fbf5d3263296c467f7e0ea27047e7313d80
             previous:
                 - sha: abf26d30c5059cfab9a7ad3aaa4aa18002844301
-                  version: v0.1.0-rc.0
+                  version: v1.3.0-dryrun.247
                   committed_at: "2026-12-24T08:26:25Z"
                   committed_by: joshua-temple
         test:
             sha: 77a70fbf5d3263296c467f7e0ea27047e7313d80
-            version: v0.2.0-rc.1
+            version: v1.3.0-dryrun.247
             committed_at: "2026-12-24T08:33:29Z"
             committed_by: joshua-temple
             builds:
