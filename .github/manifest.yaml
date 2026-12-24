@@ -88,7 +88,7 @@ ci:
                   committed_by: joshua-temple
         test:
             sha: dd71d3202c264f40d4a9d55f2264201b4870d843
-            version: v1.4.0-rc.1
+            version: v1.3.0-rc.0
             committed_at: "2026-12-24T07:18:17Z"
             committed_by: joshua-temple
             builds:
