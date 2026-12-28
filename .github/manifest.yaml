@@ -67,23 +67,23 @@ ci:
           deployed_at: "2026-12-28T16:45:04Z"
           deployed_by: joshua-temple
     test:
-      sha: e1c0d61a9f5c6c15cea4f3af44b695b0dfed101d
-      version: v0.2.0-rc.0
-      committed_at: "2026-12-28T16:49:37Z"
+      sha: 6553fbee29e136b592f083acf4d69ec2a73ef38c
+      version: v0.2.0-rc.1
+      committed_at: "2026-12-28T16:53:13Z"
       committed_by: joshua-temple
       builds:
         app:
-          sha: c154a3d55478d34c50da7068ca9983f4b064c85f
-          successful_sha: c154a3d55478d34c50da7068ca9983f4b064c85f
-          artifact_id: app-c154a3d55478d34c50da7068ca9983f4b064c85f
+          sha: 6553fbee29e136b592f083acf4d69ec2a73ef38c
+          successful_sha: 6553fbee29e136b592f083acf4d69ec2a73ef38c
+          artifact_id: app-6553fbee29e136b592f083acf4d69ec2a73ef38c
         base:
-          sha: c154a3d55478d34c50da7068ca9983f4b064c85f
-          successful_sha: c154a3d55478d34c50da7068ca9983f4b064c85f
-          artifact_id: base-c154a3d55478d34c50da7068ca9983f4b064c85f
+          sha: 6553fbee29e136b592f083acf4d69ec2a73ef38c
+          successful_sha: 6553fbee29e136b592f083acf4d69ec2a73ef38c
+          artifact_id: base-6553fbee29e136b592f083acf4d69ec2a73ef38c
       deploys:
         app:
-          sha: c154a3d55478d34c50da7068ca9983f4b064c85f
-          deployed_at: "2026-12-28T16:43:16Z"
+          sha: 6553fbee29e136b592f083acf4d69ec2a73ef38c
+          deployed_at: "2026-12-28T16:53:13Z"
           deployed_by: joshua-temple
   latest_release:
     version: v0.1.0
