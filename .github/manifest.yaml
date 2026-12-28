@@ -1,60 +1,72 @@
 ci:
-  config:
-    schema_version: 1
-    trunk_branch: main
-    triggers:
-      - src/**
-    environments:
-      - test
-      - staging
-      - prod
-    cli_version: v1.3.0-rc.1
-    cli_version_sha: 8aeb4961ab2b736606465f4599d9cfb76a6337e3
-    state_token: ${{ secrets.CASCADE_STATE_TOKEN }}
-    manifest_file: .github/manifest.yaml
-    manifest_key: ci
-    validate:
-      workflow: .github/workflows/validate.yaml
-      triggers:
-        - src/**
-      on_failure: abort
-      retries: 1
-    builds:
-      - name: base
-        workflow: .github/workflows/build-base.yaml
-        triggers: []
-        retries: 2
-        secrets: inherit
-        permissions:
-          contents: read
-          id-token: write
-      - name: app
-        workflow: .github/workflows/build-app.yaml
-        triggers: []
-        depends_on:
-          - base
-        auto_commits: true
-    deploys:
-      - name: app
-        workflow: .github/workflows/deploy-app.yaml
-        triggers: []
-  state:
-    test:
-      sha: c154a3d55478d34c50da7068ca9983f4b064c85f
-      version: v0.1.0-rc.0
-      committed_at: "2026-12-28T16:43:16Z"
-      committed_by: joshua-temple
-      deploys:
-        app:
-          sha: c154a3d55478d34c50da7068ca9983f4b064c85f
-          deployed_at: "2026-12-28T16:43:16Z"
-          deployed_by: joshua-temple
-      builds:
-        base:
-          sha: c154a3d55478d34c50da7068ca9983f4b064c85f
-          successful_sha: c154a3d55478d34c50da7068ca9983f4b064c85f
-          artifact_id: base-c154a3d55478d34c50da7068ca9983f4b064c85f
-        app:
-          sha: c154a3d55478d34c50da7068ca9983f4b064c85f
-          successful_sha: c154a3d55478d34c50da7068ca9983f4b064c85f
-          artifact_id: app-c154a3d55478d34c50da7068ca9983f4b064c85f
+    config:
+        schema_version: 1
+        trunk_branch: main
+        triggers:
+            - src/**
+        environments:
+            - test
+            - staging
+            - prod
+        cli_version: v1.3.0-rc.1
+        cli_version_sha: 8aeb4961ab2b736606465f4599d9cfb76a6337e3
+        state_token: ${{ secrets.CASCADE_STATE_TOKEN }}
+        manifest_file: .github/manifest.yaml
+        manifest_key: ci
+        validate:
+            workflow: .github/workflows/validate.yaml
+            triggers:
+                - src/**
+            on_failure: abort
+            retries: 1
+        builds:
+            - name: base
+              workflow: .github/workflows/build-base.yaml
+              triggers: []
+              retries: 2
+              secrets: inherit
+              permissions:
+                contents: read
+                id-token: write
+            - name: app
+              workflow: .github/workflows/build-app.yaml
+              triggers: []
+              depends_on:
+                - base
+              auto_commits: true
+        deploys:
+            - name: app
+              workflow: .github/workflows/deploy-app.yaml
+              triggers: []
+    state:
+        prod: {}
+        staging:
+            sha: c154a3d55478d34c50da7068ca9983f4b064c85f
+            version: v0.1.0-rc.0
+            committed_at: "2026-12-28T16:45:04Z"
+            committed_by: joshua-temple
+            deploys:
+                app:
+                    sha: c154a3d55478d34c50da7068ca9983f4b064c85f
+                    version: v0.1.0-rc.0
+                    deployed_at: "2026-12-28T16:45:04Z"
+                    deployed_by: joshua-temple
+        test:
+            sha: c154a3d55478d34c50da7068ca9983f4b064c85f
+            version: v0.1.0-rc.0
+            committed_at: "2026-12-28T16:43:16Z"
+            committed_by: joshua-temple
+            builds:
+                app:
+                    sha: c154a3d55478d34c50da7068ca9983f4b064c85f
+                    successful_sha: c154a3d55478d34c50da7068ca9983f4b064c85f
+                    artifact_id: app-c154a3d55478d34c50da7068ca9983f4b064c85f
+                base:
+                    sha: c154a3d55478d34c50da7068ca9983f4b064c85f
+                    successful_sha: c154a3d55478d34c50da7068ca9983f4b064c85f
+                    artifact_id: base-c154a3d55478d34c50da7068ca9983f4b064c85f
+            deploys:
+                app:
+                    sha: c154a3d55478d34c50da7068ca9983f4b064c85f
+                    deployed_at: "2026-12-28T16:43:16Z"
+                    deployed_by: joshua-temple
