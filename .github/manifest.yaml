@@ -1,92 +1,114 @@
 ci:
-  config:
-    schema_version: 1
-    trunk_branch: main
-    triggers:
-      - src/**
-    environments:
-      - test
-      - staging
-      - prod
-    cli_version: v1.3.0-rc.1
-    cli_version_sha: 8aeb4961ab2b736606465f4599d9cfb76a6337e3
-    state_token: ${{ secrets.CASCADE_STATE_TOKEN }}
-    manifest_file: .github/manifest.yaml
-    manifest_key: ci
-    validate:
-      workflow: .github/workflows/validate.yaml
-      triggers:
-        - src/**
-      on_failure: abort
-      retries: 1
-    builds:
-      - name: base
-        workflow: .github/workflows/build-base.yaml
-        triggers: []
-        retries: 2
-        secrets: inherit
-        permissions:
-          contents: read
-          id-token: write
-      - name: app
-        workflow: .github/workflows/build-app.yaml
-        triggers: []
-        depends_on:
-          - base
-        auto_commits: true
-    deploys:
-      - name: app
-        workflow: .github/workflows/deploy-app.yaml
-        triggers: []
-  state:
-    prod:
-      sha: f5c6c92e4ba9593f08c9a1ea1305d9b4c419408c
-      version: v0.1.0
-      committed_at: "2026-12-30T07:12:09Z"
-      committed_by: joshua-temple
-      deploys:
-        app:
-          sha: f5c6c92e4ba9593f08c9a1ea1305d9b4c419408c
-          version: v0.1.0
-          deployed_at: "2026-12-30T07:12:09Z"
-          deployed_by: joshua-temple
-    release:
-      sha: f5c6c92e4ba9593f08c9a1ea1305d9b4c419408c
-      version: v0.1.0
-      committed_at: "2026-12-30T07:12:09Z"
-      committed_by: joshua-temple
-    staging:
-      sha: f5c6c92e4ba9593f08c9a1ea1305d9b4c419408c
-      version: v0.1.0-rc.0
-      committed_at: "2026-12-30T07:10:30Z"
-      committed_by: joshua-temple
-      deploys:
-        app:
-          sha: f5c6c92e4ba9593f08c9a1ea1305d9b4c419408c
-          version: v0.1.0-rc.0
-          deployed_at: "2026-12-30T07:10:30Z"
-          deployed_by: joshua-temple
-    test:
-      sha: 9374f06e23ea557c42415b10c734775dcd3135d9
-      version: v0.2.0-rc.1
-      committed_at: "2026-12-30T07:17:02Z"
-      committed_by: joshua-temple
-      builds:
-        app:
-          sha: 9374f06e23ea557c42415b10c734775dcd3135d9
-          successful_sha: 9374f06e23ea557c42415b10c734775dcd3135d9
-          artifact_id: app-9374f06e23ea557c42415b10c734775dcd3135d9
-        base:
-          sha: 9374f06e23ea557c42415b10c734775dcd3135d9
-          successful_sha: 9374f06e23ea557c42415b10c734775dcd3135d9
-          artifact_id: base-9374f06e23ea557c42415b10c734775dcd3135d9
-      deploys:
-        app:
-          sha: 9374f06e23ea557c42415b10c734775dcd3135d9
-          deployed_at: "2026-12-30T07:17:02Z"
-          deployed_by: joshua-temple
-  latest_release:
-    version: v0.1.0
-    sha: f5c6c92e4ba9593f08c9a1ea1305d9b4c419408c
-    released_on: "2026-12-30T07:12:09Z"
-    released_by: joshua-temple
+    config:
+        schema_version: 1
+        trunk_branch: main
+        triggers:
+            - src/**
+        environments:
+            - test
+            - staging
+            - prod
+        cli_version: v1.3.0-rc.1
+        cli_version_sha: 8aeb4961ab2b736606465f4599d9cfb76a6337e3
+        state_token: ${{ secrets.CASCADE_STATE_TOKEN }}
+        manifest_file: .github/manifest.yaml
+        manifest_key: ci
+        validate:
+            workflow: .github/workflows/validate.yaml
+            triggers:
+                - src/**
+            on_failure: abort
+            retries: 1
+        builds:
+            - name: base
+              workflow: .github/workflows/build-base.yaml
+              triggers: []
+              retries: 2
+              secrets: inherit
+              permissions:
+                contents: read
+                id-token: write
+            - name: app
+              workflow: .github/workflows/build-app.yaml
+              triggers: []
+              depends_on:
+                - base
+              auto_commits: true
+        deploys:
+            - name: app
+              workflow: .github/workflows/deploy-app.yaml
+              triggers: []
+    state:
+        prod:
+            sha: f5c6c92e4ba9593f08c9a1ea1305d9b4c419408c
+            version: v0.1.0
+            committed_at: "2026-12-30T07:12:09Z"
+            committed_by: joshua-temple
+            deploys:
+                app:
+                    sha: f5c6c92e4ba9593f08c9a1ea1305d9b4c419408c
+                    version: v0.1.0
+                    deployed_at: "2026-12-30T07:12:09Z"
+                    deployed_by: joshua-temple
+        release:
+            sha: f5c6c92e4ba9593f08c9a1ea1305d9b4c419408c
+            version: v0.1.0
+            committed_at: "2026-12-30T07:12:09Z"
+            committed_by: joshua-temple
+        staging:
+            sha: 748173f220234c80026bd58ae0a6b7e6b1e90db6
+            version: v0.1.0-rc.0.hotfix.1
+            committed_at: "2026-12-30T07:21:00Z"
+            committed_by: joshua-temple
+            builds:
+                app:
+                    sha: 748173f220234c80026bd58ae0a6b7e6b1e90db6
+                    successful_sha: 748173f220234c80026bd58ae0a6b7e6b1e90db6
+                    built_at: "2026-12-30T07:21:00Z"
+                    built_by: joshua-temple
+                    artifact_id: app-748173f220234c80026bd58ae0a6b7e6b1e90db6
+                base:
+                    sha: 748173f220234c80026bd58ae0a6b7e6b1e90db6
+                    successful_sha: 748173f220234c80026bd58ae0a6b7e6b1e90db6
+                    built_at: "2026-12-30T07:21:00Z"
+                    built_by: joshua-temple
+                    artifact_id: base-748173f220234c80026bd58ae0a6b7e6b1e90db6
+            deploys:
+                app:
+                    sha: f5c6c92e4ba9593f08c9a1ea1305d9b4c419408c
+                    version: v0.1.0-rc.0
+                    deployed_at: "2026-12-30T07:10:30Z"
+                    deployed_by: joshua-temple
+            ref: env/staging
+            base_sha: f5c6c92e4ba9593f08c9a1ea1305d9b4c419408c
+            patches:
+                - 9374f06e23ea557c42415b10c734775dcd3135d9
+            previous:
+                - sha: f5c6c92e4ba9593f08c9a1ea1305d9b4c419408c
+                  version: v0.1.0-rc.0
+                  committed_at: "2026-12-30T07:10:30Z"
+                  committed_by: joshua-temple
+        test:
+            sha: 9374f06e23ea557c42415b10c734775dcd3135d9
+            version: v0.2.0-rc.1
+            committed_at: "2026-12-30T07:17:02Z"
+            committed_by: joshua-temple
+            builds:
+                app:
+                    sha: 9374f06e23ea557c42415b10c734775dcd3135d9
+                    successful_sha: 9374f06e23ea557c42415b10c734775dcd3135d9
+                    artifact_id: app-9374f06e23ea557c42415b10c734775dcd3135d9
+                base:
+                    sha: 9374f06e23ea557c42415b10c734775dcd3135d9
+                    successful_sha: 9374f06e23ea557c42415b10c734775dcd3135d9
+                    artifact_id: base-9374f06e23ea557c42415b10c734775dcd3135d9
+            deploys:
+                app:
+                    sha: 9374f06e23ea557c42415b10c734775dcd3135d9
+                    deployed_at: "2026-12-30T07:17:02Z"
+                    deployed_by: joshua-temple
+    latest_release:
+        version: v0.1.0
+        sha: f5c6c92e4ba9593f08c9a1ea1305d9b4c419408c
+        released_on: "2026-12-30T07:12:09Z"
+        released_by: joshua-temple
